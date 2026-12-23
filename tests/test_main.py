@@ -45,3 +45,10 @@ def test_create_job_returns_service_unavailable_when_ffprobe_is_missing():
 
     assert response.status_code == 503
     assert response.json()["detail"] == "ffprobe/ffmpeg not installed or not in PATH"
+
+
+def test_frontend_assets_and_favicon_are_served():
+    assert client.get("/").status_code == 200
+    assert client.get("/styles.css").status_code == 200
+    assert client.get("/app.js").status_code == 200
+    assert client.get("/favicon.ico").status_code == 204

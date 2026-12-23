@@ -38,7 +38,19 @@
         </button>
 
         <div id="status" class="status" aria-live="polite"></div>
-        <a id="download" class="download" hidden>Download MP4</a>
+        <section id="result-panel" class="result-panel" hidden>
+          <video
+            id="result-video"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+          <div class="actions">
+            <a id="download-link" class="download" download="code_output.mp4">Download MP4</a>
+            <button id="copy-link-btn" type="button">Copy link</button>
+          </div>
+          <p class="expiry-note">Download links expire 30 minutes after conversion.</p>
+        </section>
       </section>
     </main>
     <script src="/app.js"></script>

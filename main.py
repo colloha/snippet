@@ -11,7 +11,7 @@ from typing import Literal
 
 import numpy as np
 from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageDraw, ImageFont
 
@@ -168,6 +168,8 @@ def run_conversion_pipeline(
             "23",
             "-pix_fmt",
             "yuv420p",
+            "-movflags",
+            "+faststart",
             "-c:a",
             "aac",
             "-shortest",
@@ -308,6 +310,11 @@ def download_job(job_id: str):
         media_type="video/mp4",
         filename=f"{job_id}_code.mp4",
     )
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
 
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")

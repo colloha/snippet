@@ -3,7 +3,10 @@ const dropzone = document.querySelector("#dropzone");
 const fileLabel = document.querySelector("#file-label");
 const convertButton = document.querySelector("#convert");
 const status = document.querySelector("#status");
-const download = document.querySelector("#download");
+const resultPanel = document.querySelector("#result-panel");
+const resultVideo = document.querySelector("#result-video");
+const downloadLink = document.querySelector("#download-link");
+const copyLinkButton = document.querySelector("#copy-link-btn");
 const cols = document.querySelector("#cols");
 const fps = document.querySelector("#fps");
 
@@ -20,7 +23,7 @@ fileInput.addEventListener("change", () => {
   if (file) {
     fileLabel.textContent = file.name;
     convertButton.disabled = false;
-    download.hidden = true;
+    resultPanel.hidden = true;
   }
 });
 
@@ -44,7 +47,26 @@ dropzone.addEventListener("drop", (event) => {
   fileInput.files = event.dataTransfer.files;
   fileLabel.textContent = event.dataTransfer.files[0].name;
   convertButton.disabled = false;
-  download.hidden = true;
+  resultPanel.hidden = true;
+});
+
+function showConvertedVideo(downloadUrl) {
+  resultPanel.hidden = false;
+  downloadLink.href = downloadUrl;
+  resultVideo.src = `${downloadUrl}?t=${Date.now()}`;
+  resultVideo.load();
+  resultVideo.play().catch(() => {
+    status.textContent = "Preview ready. Press play to start.";
+  });
+}
+
+copyLinkButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(new URL(downloadLink.href, window.location.href).href);
+    status.textContent = "Download link copied.";
+  } catch (error) {
+    status.textContent = `Could not copy the link: ${error.message}`;
+  }
 });
 
 async function pollJob(jobId) {
@@ -55,8 +77,7 @@ async function pollJob(jobId) {
 
     if (job.status === "done") {
       status.textContent = "Conversion complete.";
-      download.href = job.download_url;
-      download.hidden = false;
+      showConvertedVideo(job.download_url);
       convertButton.disabled = false;
       return;
     }
@@ -77,7 +98,7 @@ convertButton.addEventListener("click", async () => {
   if (!file) return;
 
   convertButton.disabled = true;
-  download.hidden = true;
+  resultPanel.hidden = true;
   status.textContent = "Uploading...";
 
   const form = new FormData();
