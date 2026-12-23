@@ -1,0 +1,17 @@
+# Cache & test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editor / OS
+.vscode/settings.json
+.DS_Store
+
+# Runtime uploads/outputs
+video_to_code_jobs/
+*.mp4
+*.mov
+*.webm
+*.mkv

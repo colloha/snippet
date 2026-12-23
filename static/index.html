@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video to Code</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">LOCAL VIDEO LAB</p>
+        <h1>Turn a video into code.</h1>
+        <p class="intro">Upload a short clip and render every frame as a luminous ASCII waveform.</p>
+      </header>
+
+      <section class="studio">
+        <label class="dropzone" id="dropzone">
+          <input id="file" type="file" accept="video/mp4,video/webm,video/quicktime" />
+          <span class="dropzone-icon">01</span>
+          <strong id="file-label">Drop a video or choose a file</strong>
+          <small>MP4, MOV, WEBM or MKV · 15 seconds max · 50 MB max</small>
+        </label>
+
+        <div class="controls">
+          <label>
+            <span>Columns <output id="cols-output">100</output></span>
+            <input id="cols" type="range" min="40" max="240" value="100" />
+          </label>
+          <label>
+            <span>Frame rate <output id="fps-output">12</output></span>
+            <input id="fps" type="range" min="1" max="30" value="12" />
+          </label>
+        </div>
+
+        <button id="convert" type="button" disabled>
+          <span>Convert to code</span>
+        </button>
+
+        <div id="status" class="status" aria-live="polite"></div>
+        <a id="download" class="download" hidden>Download MP4</a>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
