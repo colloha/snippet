@@ -44,22 +44,28 @@ app = FastAPI(title="Video to Code")
 
 
 def probe_duration_seconds(path: Path) -> float:
-    proc = subprocess.run(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "json",
-            str(path),
-        ],
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=30,
-    )
+    try:
+        proc = subprocess.run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "json",
+                str(path),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="ffprobe/ffmpeg not installed or not in PATH",
+        ) from exc
     data = json.loads(proc.stdout)
     return float(data["format"]["duration"])
 
@@ -80,7 +86,7 @@ def frame_to_ascii(img: Image.Image, cols: int = 100) -> list[str]:
 
 def render_ascii_frame(
     lines: list[str],
-    font: ImageFont.ImageFont,
+    font: ImageFont.ImageFont | ImageFont.FreeTypeFont,
     fg: tuple[int, int, int] = (0, 255, 120),
     bg: tuple[int, int, int] = (10, 12, 14),
 ) -> Image.Image:

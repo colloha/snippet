@@ -34,3 +34,14 @@ def test_create_job_rejects_long_video():
         )
     assert response.status_code == 400
     assert "duration" in response.json()["detail"]
+
+
+def test_create_job_returns_service_unavailable_when_ffprobe_is_missing():
+    with patch.object(main.subprocess, "run", side_effect=FileNotFoundError):
+        response = client.post(
+            "/jobs",
+            files={"file": ("WhatsApp Video.mp4", b"fake video", "video/mp4")},
+        )
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "ffprobe/ffmpeg not installed or not in PATH"
